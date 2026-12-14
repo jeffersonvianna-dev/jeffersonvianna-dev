@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" data-k>
+<meta name="viewport" content="width=device-width, initial-scale=1" data-k>
+<title data-k>Trilhas absurdas do Brasil</title>
+<meta name="claude:search" content="Guia e catálogo pessoal de trilhas, cachoeiras, cânions, cumes e travessias do Brasil. Explica como trilhas são classificadas por dificuldade e por tipo, lista dezenas de trilhas por região com filtros, e deixa marcar as que você quer fazer e as que já fez, dando nota para montar seu próprio ranking. Visual de mata verde-escura com ilustração de cachoeira entre paredões de rocha; parece um caderno de trilheiro ou uma lista de desejos de viagem." data-k>
+<link rel="preconnect" href="https://fonts.googleapis.com" data-k>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&display=swap" rel="stylesheet" data-k>
+<style data-k>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1512);--ink:light-dark(#13201a,#e7efe9);--mute:light-dark(#50615a,#9db0a6);--line:light-dark(#dce5df,#24342d);--card:light-dark(#f2f6f2,#14201b);--mata:#123d31;--mata2:#0b2a21;--agua:light-dark(#0b7f8d,#41c6d6);--sol:#ff6b2c;--sol-ink:light-dark(#c2410c,#ff8a55)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:800;letter-spacing:-.01em;margin-bottom:12px}
+h3{font-size:19px;font-weight:700}
+p{margin:0 0 12px}
+.lead{font-size:18px;max-width:62ch;color:var(--mute)}
+a{color:var(--agua)}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--mata);color:#eef6f1}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c4d8cd;font-size:18px;max-width:46ch}
+.hero svg{width:100%;height:auto;display:block;border-radius:18px}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:22px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:40px;line-height:1;font-weight:800;color:#fff}
+.stats b.o{color:var(--sol)}
+.stats span{font-size:14px;color:#a9c2b5}
+.nav{display:flex;gap:8px 20px;flex-wrap:wrap;margin-top:24px}
+.nav a{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid var(--sol);padding:6px 0}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero svg{order:-1;max-height:46vh;object-fit:cover}}
+
+/* níveis */
+.lvls{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:20px}
+.lvl{background:var(--card);border-radius:14px;padding:16px}
+.lvl .bars{margin-bottom:10px}
+.lvl h3{margin-bottom:6px}
+.lvl p{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:900px){.lvls{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}}
+.bars{display:inline-flex;gap:3px;align-items:flex-end;vertical-align:middle}
+.bars i{width:7px;border-radius:2px;background:var(--line)}
+.bars i:nth-child(1){height:8px}.bars i:nth-child(2){height:11px}.bars i:nth-child(3){height:14px}.bars i:nth-child(4){height:17px}.bars i:nth-child(5){height:20px}
+.bars i.on{background:var(--sol)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);margin-top:36px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.crit{display:grid;gap:12px;margin-top:12px}
+.crit div{border-top:1px solid var(--line);padding-top:10px}
+.crit b{display:block}
+.crit span{color:var(--mute);font-size:15px}
+.scale{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-top:4px}
+.track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--agua),var(--sol));margin-top:6px}
+
+/* tipos */
+.alt{background:var(--card)}
+.tipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px 28px;margin-top:18px}
+.tipos div{border-top:3px solid var(--mata);padding-top:10px}
+:root[data-theme=dark] .tipos div{border-color:var(--agua)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tipos div{border-color:var(--agua)}}
+.tipos p{color:var(--mute);font-size:15px;margin:6px 0 0}
+
+/* filtros e cards */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 8px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.chip[aria-pressed=true]{background:var(--mata);border-color:var(--mata);color:#fff}
+select,input[type=search],input[type=text]{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 12px}
+input[type=search]{flex:1 1 220px}
+.count{color:var(--mute);font-size:15px;margin:6px 0 14px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.card{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;border:2px solid transparent}
+.card.feita{border-color:var(--agua)}
+.card.quero{border-color:var(--sol)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.tag{font-weight:700;color:var(--ink)}
+.loc{color:var(--mute);font-size:15px;margin:0}
+.card p.d{font-size:15px;margin:0}
+.meta{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 10px;font-size:14px;margin:4px 0 0}
+.meta dt{color:var(--mute)}.meta dd{margin:0}
+.act{display:flex;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.act button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600}
+.act button[data-a=quero][aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:#1a0d05}
+.act button[data-a=feita][aria-pressed=true]{background:var(--agua);border-color:var(--agua);color:#fff}
+.act button.del{flex:0 0 auto;padding:0 14px;color:var(--mute)}
+.stars{display:flex;gap:2px;align-items:center}
+.stars button{width:40px;height:44px;border:0;background:none;cursor:pointer;font-size:26px;line-height:1;color:var(--line);padding:0}
+.stars button.on{color:var(--sol)}
+.stars span{font-size:14px;color:var(--mute);margin-left:6px}
+.yours{font-size:13px;font-weight:700;color:var(--agua)}
+details.add{margin-top:22px;background:var(--card);border-radius:16px;padding:4px 18px}
+details.add summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:8px 0 18px}
+.form label{display:flex;flex-direction:column;font-size:14px;color:var(--mute);gap:4px}
+.form .wide{grid-column:1/-1}
+.btn{min-height:44px;border-radius:10px;border:0;background:var(--mata);color:#fff;font-weight:700;padding:0 20px;cursor:pointer}
+.empty{color:var(--mute);padding:24px 0}
+
+/* ranking */
+.rank{display:grid;gap:8px;margin-top:16px;max-width:820px}
+.rk{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--card);border-radius:12px;padding:10px 14px}
+.rk b.n{font-size:26px;font-weight:800;color:var(--sol-ink)}
+.rk small{display:block;color:var(--mute);font-size:14px}
+.rk .sc{font-weight:700;white-space:nowrap}
+.criteria{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.criteria div{border-left:3px solid var(--sol);padding-left:12px}
+.criteria p{color:var(--mute);font-size:15px;margin:4px 0 0}
+
+/* escada */
+.steps{display:grid;gap:10px;margin-top:20px}
+.step{display:grid;grid-template-columns:minmax(150px,240px) minmax(0,1fr);gap:16px;align-items:center}
+.step .bar{height:40px;border-radius:10px;background:var(--mata);color:#fff;display:flex;align-items:center;padding:0 14px;font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden}
+.step.done .bar{background:var(--agua)}
+.step p{margin:0;font-size:15px}
+.step p small{display:block;color:var(--mute);font-size:14px}
+@media(max-width:600px){.step{grid-template-columns:minmax(0,1fr);gap:6px}.step .bar{width:100%!important}}
+
+/* segurança */
+.safe{background:var(--mata2);color:#e6f0ea}
+.safe .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px 32px;margin-top:18px}
+.safe h3{color:#fff;margin-bottom:6px}
+.safe p{color:#b9cfc3;font-size:15px}
+.safe .em{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:26px;padding-top:20px;border-top:1px solid #2c4c40}
+.safe .em b{font-size:40px;color:var(--sol);line-height:1;display:block}
+.foot{font-size:14px;color:var(--mute)}
+.sv{font-size:14px;color:var(--mute);min-height:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header class="hero band" data-k>
+  <div class="in">
+    <div>
+      <h1>Trilhas absurdas do Brasil</h1>
+      <p>Um mapa pessoal para escolher a próxima: como as trilhas são classificadas, os tipos que existem, mais de 40 trilhas de todas as regiões e o seu próprio ranking.</p>
+      <div class="stats" id="stats"></div>
+      <nav class="nav" aria-label="Seções">
+        <a href="#niveis">Níveis</a><a href="#tipos">Tipos</a><a href="#catalogo">Catálogo</a><a href="#ranking">Seu ranking</a><a href="#escada">Próximos passos</a><a href="#seguranca">Segurança</a>
+      </nav>
+    </div>
+    <svg viewBox="0 0 800 520" role="img" aria-label="Ilustração de uma cachoeira caindo entre dois paredões de rocha, com mata e uma pessoa de mochila no alto do paredão">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9e5e"/><stop offset="1" stop-color="#ffe0b0"/></linearGradient>
+        <linearGradient id="fall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9fbff"/><stop offset="1" stop-color="#7fd9e4"/></linearGradient>
+        <linearGradient id="pool" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2bb6c6"/><stop offset="1" stop-color="#0f6f7d"/></linearGradient>
+      </defs>
+      <rect width="800" height="520" fill="url(#sky)"/>
+      <circle cx="590" cy="120" r="46" fill="#fff3d6"/>
+      <path d="M0 250 C90 190 160 215 240 180 C320 145 380 200 460 170 C560 130 640 190 800 150 L800 520 L0 520Z" fill="#e7b18a"/>
+      <path d="M0 300 C120 250 200 280 300 245 C420 205 520 270 640 235 C720 212 760 230 800 220 L800 520 L0 520Z" fill="#c98a63"/>
+      <path d="M0 150 C60 140 120 150 180 165 C230 178 280 168 330 180 L350 520 L0 520Z" fill="#b5592f"/>
+      <path d="M250 172 C290 168 315 174 330 180 L350 520 L262 520 C270 400 245 290 250 172Z" fill="#8a3e1f"/>
+      <path d="M0 150 C60 140 120 150 180 165 C230 178 280 168 330 180" fill="none" stroke="#f2a678" stroke-width="5" stroke-linecap="round"/>
+      <path d="M800 170 C740 160 680 175 620 172 C560 170 520 178 470 190 L455 520 L800 520Z" fill="#b5592f"/>
+      <path d="M470 190 C500 184 520 180 540 178 C535 300 560 410 548 520 L455 520Z" fill="#8a3e1f"/>
+      <path d="M800 170 C740 160 680 175 620 172 C560 170 520 178 470 190" fill="none" stroke="#f2a678" stroke-width="5" stroke-linecap="round"/>
+      <path d="M332 182 C370 176 430 180 468 190 L470 420 L340 420Z" fill="url(#fall)"/>
+      <path d="M362 190 L360 410 M400 184 L402 415 M440 188 L436 412" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity=".75"/>
+      <path d="M380 196 L378 400 M420 186 L422 405" stroke="#bfeef5" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="404" cy="452" rx="250" ry="52" fill="url(#pool)"/>
+      <ellipse cx="404" cy="426" rx="120" ry="26" fill="#ffffff" opacity=".85"/>
+      <ellipse cx="360" cy="414" rx="60" ry="18" fill="#ffffff" opacity=".7"/>
+      <ellipse cx="455" cy="418" rx="60" ry="16" fill="#ffffff" opacity=".7"/>
+      <g fill="#1f6b4b"><circle cx="40" cy="470" r="58"/><circle cx="120" cy="492" r="54"/><circle cx="700" cy="478" r="60"/><circle cx="780" cy="460" r="58"/></g>
+      <g fill="#164d37"><circle cx="70" cy="510" r="50"/><circle cx="190" cy="520" r="44"/><circle cx="640" cy="515" r="48"/><circle cx="750" cy="515" r="52"/></g>
+      <g fill="#2e8a60"><circle cx="28" cy="448" r="22"/><circle cx="108" cy="470" r="20"/><circle cx="690" cy="456" r="22"/><circle cx="770" cy="438" r="20"/></g>
+      <g fill="#2a7d55"><circle cx="40" cy="146" r="16"/><circle cx="70" cy="141" r="14"/><circle cx="760" cy="160" r="16"/><circle cx="730" cy="164" r="13"/></g>
+      <g transform="translate(215 118)">
+        <rect x="-11" y="14" width="13" height="20" rx="4" fill="#ff6b2c"/>
+        <circle cx="4" cy="6" r="7" fill="#13201a"/>
+        <path d="M4 13 L4 34 M4 34 L-3 52 M4 34 L11 52 M4 20 L16 30" stroke="#13201a" stroke-width="5" stroke-linecap="round" fill="none"/>
+        <path d="M18 18 L22 54" stroke="#5a3a26" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<section class="band" id="niveis" data-k>
+  <div class="in">
+    <h2>Dificuldade: uma escada de cinco degraus</h2>
+    <p class="lead">Não existe uma nota oficial única para cada trilha no Brasil. Cada parque, guia e aplicativo usa a sua. Esta página usa cinco níveis simples, pensados a partir de distância, subida, terreno e logística.</p>
+    <div class="lvls" id="lvls"></div>
+
+    <div class="two">
+      <div>
+        <h3>A norma brasileira olha quatro coisas separadas</h3>
+        <p class="foot" style="margin-top:6px">ABNT NBR 15505-2, a norma de classificação de percursos de caminhada. Cada critério recebe uma nota de 1 a 5, e é por isso que uma trilha curta pode ser perigosa e uma longa pode ser tranquila.</p>
+        <div class="crit">
+          <div><b>Severidade do meio</b><span>Riscos do ambiente: exposição a quedas, rios para atravessar, calor, frio, isolamento.</span><div class="track"></div><div class="scale"><span>1 · poucos perigos</span><span>5 · muitos perigos</span></div></div>
+          <div><b>Orientação no percurso</b><span>Quanto é fácil se perder: trilha sinalizada ou navegação por mapa e GPS.</span></div>
+          <div><b>Condições do terreno</b><span>Do caminho largo e liso até pedra solta, lama, raízes e trechos usando as mãos.</span></div>
+          <div><b>Esforço físico</b><span>Horas de caminhada efetiva, somando o desnível de subidas e descidas.</span></div>
+        </div>
+      </div>
+      <div>
+        <h3>Como ler o que os aplicativos mostram</h3>
+        <div class="crit">
+          <div><b>Desnível acumulado</b><span>Quanto você sobe no total. Para começar: 300 m é tranquilo, 800 m já pesa, acima de 1.500 m é dia duro.</span></div>
+          <div><b>Distância</b><span>Sempre confira se é só ida ou ida e volta. Esse erro estraga muito passeio.</span></div>
+          <div><b>Tempo</b><span>No plano, cerca de 3 a 4 km por hora. Em subida forte ou pedra, bem menos.</span></div>
+          <div><b>Escalas de fora</b><span>Wikiloc e AllTrails dão notas próprias. Na Europa usa-se a escala suíça T1 a T6, em que T4 em diante já envolve usar as mãos.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="tipos" data-k>
+  <div class="in">
+    <h2>Tipos de trilha</h2>
+    <p class="lead">A categoria diz o que você vai viver e o que precisa levar. As palavras abaixo aparecem em todo grupo de trilheiros.</p>
+    <div class="tipos">
+      <div><h3>Bate-volta</h3><p>Vai e volta no mesmo dia, mochila leve. Onde quase todo mundo começa.</p></div>
+      <div><h3>Circuito</h3><p>Começa e termina no mesmo ponto sem repetir o caminho. Comum em parques, como Ubajara.</p></div>
+      <div><h3>Travessia</h3><p>Liga um ponto a outro, geralmente em vários dias, dormindo em barraca ou casa de morador. Exige transporte combinado no fim.</p></div>
+      <div><h3>Cume</h3><p>O objetivo é chegar ao topo de um pico ou morro. O nascer do sol lá em cima é o prêmio.</p></div>
+      <div><h3>Cachoeira e cânion</h3><p>Trilha que segue rios e paredões. Linda, mas a mais sensível à chuva e à cabeça d'água.</p></div>
+      <div><h3>Caverna</h3><p>Grutas com visita guiada ou espeleologia de verdade, com capacete e lanterna.</p></div>
+      <div><h3>Escalaminhada</h3><p>Caminhada em que você usa as mãos para subir pedras. Às vezes pede corda ou via ferrata, com grampos de ferro na rocha.</p></div>
+      <div><h3>Longo curso</h3><p>Trilhas sinalizadas com dezenas ou centenas de quilômetros, feitas em trechos ou de uma vez. A Transcarioca tem cerca de 180 km.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="catalogo" data-k>
+  <div class="in">
+    <h2>Catálogo</h2>
+    <p class="lead">Marque o que você quer fazer e o que já fez. Nas feitas, dê uma nota de 1 a 5 estrelas, e ela entra no seu ranking. Distâncias e épocas são aproximadas: confirme com o parque ou um guia local antes de ir.</p>
+    <div class="filters">
+      <div class="chips" id="rg" role="group" aria-label="Região"></div>
+    </div>
+    <div class="filters">
+      <input type="search" id="q" placeholder="Buscar por nome, cidade ou estado" aria-label="Buscar">
+      <select id="ftp" aria-label="Tipo"></select>
+      <select id="flv" aria-label="Nível"></select>
+      <select id="fst" aria-label="Situação">
+        <option value="">Todas as situações</option><option value="quero">Quero fazer</option><option value="feita">Já fiz</option><option value="none">Ainda não marquei</option>
+      </select>
+    </div>
+    <p class="count" id="cnt"></p>
+    <div class="list" id="list"></div>
+    <p class="sv" id="sv" aria-live="polite"></p>
+
+    <details class="add">
+      <summary>Adicionar uma trilha que você descobriu</summary>
+      <form class="form" id="addf">
+        <label>Nome<input type="text" id="an" required maxlength="80"></label>
+        <label>Local<input type="text" id="al" maxlength="80" placeholder="Cidade / UF"></label>
+        <label>Região<select id="ar"></select></label>
+        <label>Tipo<select id="at"></select></label>
+        <label>Nível<select id="av"></select></label>
+        <label>Situação<select id="as"><option value="quero">Quero fazer</option><option value="feita">Já fiz</option></select></label>
+        <label class="wide">Por que vale a pena<input type="text" id="ad" maxlength="200"></label>
+        <div><button class="btn" type="submit">Adicionar</button></div>
+      </form>
+    </details>
+  </div>
+</section>
+
+<section class="band alt" id="ranking" data-k>
+  <div class="in">
+    <h2>Seu ranking</h2>
+    <p class="lead">Rankings de internet misturam gostos diferentes. O que vale é o seu, montado com as notas que você dá às trilhas feitas. Na hora de dar a nota, quatro perguntas ajudam:</p>
+    <div class="criteria">
+      <div><h3>Impacto</h3><p>Quando chegou lá, você ficou sem palavras?</p></div>
+      <div><h3>Raridade</h3><p>Existe algo parecido em outro lugar?</p></div>
+      <div><h3>Esforço que valeu</h3><p>A recompensa pagou o cansaço?</p></div>
+      <div><h3>Experiência inteira</h3><p>Caminho, gente, comida, banho de rio, a volta.</p></div>
+    </div>
+    <div class="rank" id="rank"></div>
+  </div>
+</section>
+
+<section class="band" id="escada" data-k>
+  <div class="in">
+    <h2>Saindo do Ceará: os próximos degraus</h2>
+    <p class="lead">Você já fez trilhas de nível leve a moderado na Ibiapaba. Uma sequência que sobe a dificuldade aos poucos, começando perto de casa:</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band safe" id="seguranca" data-k>
+  <div class="in">
+    <h2>O que todo trilheiro aprende cedo</h2>
+    <div class="grid">
+      <div><h3>Cabeça d'água</h3><p>Em cachoeira e cânion, a água pode subir em minutos por causa de chuva na cabeceira, mesmo com sol onde você está. Água ficando barrenta, galhos descendo ou barulho aumentando: saia do leito do rio na hora, para o lado alto.</p></div>
+      <div><h3>Guia local</h3><p>Em muitos lugares é obrigatório (Serra da Capivara, Buracão, Santa Bárbara, Rio do Boi). Nas travessias longas, mesmo quando não é, vale muito: eles conhecem o rio, o tempo e a volta.</p></div>
+      <div><h3>Mapa offline e aviso</h3><p>Baixe a trilha no Wikiloc ou AllTrails antes, porque o sinal some. Deixe com alguém o roteiro e a hora em que pretende voltar.</p></div>
+      <div><h3>Época certa</h3><p>No interior do Ceará, as cachoeiras enchem na quadra chuvosa, mais ou menos de fevereiro a maio. Nas serras do Sudeste, o inverno seco (maio a setembro) é a época dos cumes.</p></div>
+      <div><h3>Mochila básica</h3><p>Água (cerca de 1 litro a cada 2 horas no calor), comida, lanterna de cabeça, protetor solar, capa de chuva, apito, kit de primeiros socorros e um calçado com boa aderência.</p></div>
+      <div><h3>Ritmo</h3><p>Vire na hora combinada, mesmo sem chegar. Escurecer na trilha é o erro mais comum de quem está começando.</p></div>
+    </div>
+    <div class="em">
+      <div><b>193</b>Corpo de Bombeiros</div>
+      <div><b>192</b>SAMU</div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" data-k>
+  <div class="in"><p class="foot">Distâncias, altitudes e épocas são aproximadas e mudam com a chuva, as regras dos parques e o caminho escolhido. Confirme com o parque ou condutor local antes de ir.</p></div>
+</footer>
+
+<script id="st" type="application/json" data-k>{"s":{"frade":"feita","ubajara":"feita","castelo":"feita"},"n":{},"c":[],"t":0}</script>
+
+<script data-k>
+{
+const HEAD=[...document.head.querySelectorAll('[data-k]')].map(e=>e.outerHTML).join('\n');
+const BODY=[...document.body.children].filter(e=>e.hasAttribute('data-k')).map(e=>({id:e.id,h:e.outerHTML}));
+const K='trilhas-absurdas-v1';
+const RG={N:'Norte',NE:'Nordeste',CO:'Centro-Oeste',SE:'Sudeste',S:'Sul'};
+const TP={cachoeira:'Cachoeira',cume:'Cume',travessia:'Travessia',canion:'Cânion',caverna:'Caverna',paisagem:'Paisagem',costa:'Costa',longo:'Longo curso'};
+const LV=['','Leve','Moderada','Difícil','Pesada','Extrema'];
+const LVD=['','Até uns 5 km, pouca subida, caminho claro. Dá para ir com quase qualquer pessoa.','De 5 a 12 km ou subidas curtas e fortes. Pede preparo básico e calçado bom.','Dia inteiro, desnível grande ou terreno irregular. Você precisa de bom condicionamento.','Vários dias com mochila pesada, ou trechos usando as mãos com exposição.','Altitude, isolamento, navegação e logística de expedição. Dias longe de tudo.'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const bars=n=>'<span class="bars" aria-hidden="true">'+[1,2,3,4,5].map(i=>'<i class="'+(i<=n?'on':'')+'"></i>').join('')+'</span>';
+
+// id, nome, local, região, tipo, nível, distância/tempo, guia, época, por que é absurda
+const RAW=[
+['frade','Cachoeira do Frade','Viçosa do Ceará / CE','NE','cachoeira',2,'','','Quadra chuvosa (fev–mai)','A sua primeira absurda, na Serra da Ibiapaba.'],
+['ubajara','Trilha da Gruta de Ubajara','PN de Ubajara / CE','NE','caverna',2,'Descida da serra até a gruta','','Ano todo; mais verde no 1º semestre','Desce a escarpa da Ibiapaba por mata úmida até uma caverna de calcário.'],
+['castelo','Trilha do Castelo de Pedras','Ceará','NE','paisagem',2,'','','','Feita por você.'],
+['baturite','Pico Alto e trilhas de Guaramiranga','Maciço de Baturité / CE','NE','cume',1,'Trilhas curtas','Não','Ano todo','Mirante a cerca de 1.100 m, mata atlântica no meio do sertão e clima de serra.'],
+['araripe','Geossítios do Geopark Araripe','Crato, Santana do Cariri e Missão Velha / CE','NE','cachoeira',1,'Vários passeios curtos','Recomendado','Fev–jun para a cachoeira','Fósseis, chapada e a Cachoeira de Missão Velha cortando arenito.'],
+['jeri','Pedra Furada','Jericoacoara / CE','NE','costa',1,'Caminhada pela praia ou pelo morro','Não','Jul–jan; maré baixa','O arco de pedra famoso, com o sol se pondo atrás em certas épocas do ano.'],
+['setecid','Parque Nacional de Sete Cidades','Piracuruca / PI','NE','paisagem',1,'Circuito longo, dá para dividir','Recomendado','Mai–nov','Formações de arenito que parecem ruínas de cidades, com pinturas rupestres.'],
+['capivara','Serra da Capivara','São Raimundo Nonato / PI','NE','paisagem',2,'Vários circuitos de 1 a 6 h','Obrigatório','Ano todo; mais quente set–dez','Patrimônio Mundial da UNESCO: paredões, boqueirões e milhares de pinturas rupestres.'],
+['lencois','Travessia dos Lençóis Maranhenses','Atins a Santo Amaro / MA','NE','travessia',4,'≈40–50 km em 3 dias','Recomendado','Jun–set (lagoas cheias)','Dunas brancas e lagoas de água doce até o horizonte, dormindo em oásis.'],
+['pati','Vale do Pati','Chapada Diamantina / BA','NE','travessia',4,'3 a 5 dias','Recomendado','Abr–out','Muitos trilheiros a chamam de a travessia mais bonita do Brasil: vales, mirantes e casas de nativos.'],
+['fumaca','Cachoeira da Fumaça (por cima)','Vale do Capão / BA','NE','cachoeira',3,'≈6 km só ida, subida forte no início','Não','Mar–jun com mais água','Você deita na borda e olha uma queda de cerca de 340 m virar névoa.'],
+['buracao','Cachoeira do Buracão','Ibicoara / BA','NE','canion',2,'Trilha curta com nado no cânion','Obrigatório','Mar–out','Você nada por um cânion estreito até a queda despencar na sua frente.'],
+['paiinacio','Morro do Pai Inácio','Palmeiras / BA','NE','cume',1,'Subida curta e íngreme','Não','Ano todo, no pôr do sol','O cartão-postal da Chapada Diamantina, com mesas de pedra até o horizonte.'],
+['catimbau','Vale do Catimbau','Buíque / PE','NE','paisagem',2,'Trilhas de meio dia','Recomendado','Mar–ago','Cânions de arenito, sítios arqueológicos e caatinga em formas estranhas.'],
+['noronha','Trilha do Atalaia','Fernando de Noronha / PE','NE','costa',2,'Curta, com agendamento','Obrigatório','Ano todo; depende da maré','Piscinas naturais cheias de peixes, com número de visitantes controlado.'],
+['roraima','Monte Roraima','Acesso pela Venezuela, fronteira com RR','N','travessia',4,'6 a 8 dias','Obrigatório','Dez–mar, mais seco','Um tepui de cerca de 2.800 m com topo plano e paisagem que parece de outro planeta.'],
+['neblina','Pico da Neblina','São Gabriel da Cachoeira / AM','N','cume',5,'Expedição de cerca de 10 dias','Obrigatório','Consulte a operadora','O ponto mais alto do Brasil, ≈2.995 m, em expedição organizada com os Yanomami (projeto Yaripo).'],
+['jalapao','Jalapão: Serra do Espírito Santo','Mateiros / TO','N','paisagem',2,'Subida curta até o platô','Recomendado','Mai–set','Mirante sobre as dunas douradas, perto de fervedouros e da Cachoeira da Velha.'],
+['santabarbara','Cachoeira Santa Bárbara','Cavalcante / GO','CO','cachoeira',1,'Trilha curta','Obrigatório (guia kalunga)','Mai–set, água mais azul','Poço azul-turquesa em território quilombola kalunga.'],
+['saltos','Trilha dos Saltos do Rio Preto','PN Chapada dos Veadeiros / GO','CO','cachoeira',3,'≈10–11 km ida e volta','Não','Mai–set','Saltos de 80 e 120 m e poços para banho no cerrado de altitude.'],
+['setequedas','Travessia das Sete Quedas','PN Chapada dos Veadeiros / GO','CO','travessia',3,'≈23 km em 2 dias','Recomendado','Mai–set','Boa primeira travessia: cerrado aberto, rio com corredeiras e acampamento.'],
+['valelua','Vale da Lua','Alto Paraíso / GO','CO','canion',1,'Curta','Não','Mai–set; evite chuva','Rocha esculpida pela água em crateras cinza.'],
+['guimaraes','Cachoeira Véu de Noiva e mirantes','Chapada dos Guimarães / MT','CO','cachoeira',1,'Curta até o mirante','Em algumas trilhas','Mai–set','Queda de cerca de 86 m caindo de um paredão vermelho.'],
+['bonito','Gruta do Lago Azul','Bonito / MS','CO','caverna',1,'Escadaria dentro da gruta','Obrigatório','Ano todo','Lago azul intenso no fundo de uma caverna.'],
+['petroteres','Travessia Petrópolis–Teresópolis','PARNASO / RJ','SE','travessia',4,'≈30 km em 3 dias','Recomendado','Mai–set','A travessia clássica do Brasil, por cima dos picos da Serra dos Órgãos.'],
+['gavea','Pedra da Gávea','Rio de Janeiro / RJ','SE','cume',4,'Meio dia, com escalaminhada','Recomendado','Mai–set','Cerca de 844 m sobre o mar, com o trecho de escalada da Carrasqueira.'],
+['bandeira','Pico da Bandeira','Caparaó / MG–ES','SE','cume',3,'Subida de madrugada','Não','Mai–set (frio forte)','≈2.892 m, o terceiro mais alto do Brasil, com o nascer do sol acima das nuvens.'],
+['serrafina','Travessia da Serra Fina','Mantiqueira / MG–SP–RJ','SE','travessia',5,'≈30 km em 3–4 dias, pouca água','Recomendado','Mai–set','Considerada uma das mais duras do país. Passa pela Pedra da Mina, ≈2.798 m.'],
+['agulhas','Pico das Agulhas Negras','PN do Itatiaia / RJ–MG','SE','cume',4,'Dia inteiro, trechos com corda','Recomendado','Mai–set','≈2.791 m de rocha escura, com escalaminhada até o cume.'],
+['ibitipoca','Janela do Céu','Ibitipoca / MG','SE','cachoeira',3,'≈16 km ida e volta','Não','Abr–out','O rio cai por uma abertura na rocha e você vê o vale lá embaixo.'],
+['cipo','Cachoeira da Farofa e Cânion das Bandeirinhas','Serra do Cipó / MG','SE','canion',2,'Trilha longa e plana','Não','Abr–out','Campos rupestres, cânion de quartzito e poços para banho.'],
+['canastra','Casca d\'Anta e nascente do São Francisco','Serra da Canastra / MG','SE','cachoeira',2,'Parte baixa curta; parte alta de carro','Não','Abr–out','A primeira grande queda do Velho Chico, com cerca de 186 m.'],
+['mamangua','Pão de Açúcar do Mamanguá','Paraty / RJ','SE','cume',2,'Subida curta e íngreme','Não','Abr–out','Vista do Saco do Mamanguá, um braço de mar entre montanhas de mata.'],
+['ilhagrande','Trilha para Lopes Mendes','Ilha Grande / RJ','SE','costa',2,'Meio dia pela mata','Não','Ano todo','Mata atlântica até uma praia de areia fina e mar aberto.'],
+['bau','Pedra do Baú','São Bento do Sapucaí / SP','SE','cume',3,'Via ferrata curta e exposta','Recomendado','Abr–set','Grampos de ferro na rocha para subir um paredão, com o vale da Mantiqueira lá embaixo.'],
+['transcarioca','Trilha Transcarioca','Rio de Janeiro / RJ','SE','longo',3,'≈180 km em trechos','Não','Mai–set','Longo curso de Barra de Guaratiba ao Pão de Açúcar, cruzando os maciços da cidade.'],
+['riodoboi','Trilha do Rio do Boi','Cânion Itaimbezinho, Praia Grande / SC','S','canion',3,'Dia inteiro, cruzando o rio','Obrigatório','Ano todo; nunca com chuva','Você caminha no fundo do cânion entre paredões de centenas de metros.'],
+['fortaleza','Cânion Fortaleza','Cambará do Sul / RS','S','canion',1,'Curta até as bordas','Não','Ano todo, dias sem neblina','Mirantes na borda de um dos maiores cânions do país, olhando para o mar.'],
+['picopr','Pico Paraná','Campina Grande do Sul / PR','S','cume',4,'Normalmente 2 dias com acampamento','Recomendado','Abr–set','≈1.877 m, o ponto mais alto do Sul, com trechos de corrente na rocha.'],
+['itupava','Caminho do Itupava','Quatro Barras a Morretes / PR','S','longo',2,'Dia inteiro, quase só descida','Não','Abr–set','Caminho colonial calçado de pedra, descendo a Serra do Mar no meio da mata.'],
+['lagoinha','Lagoinha do Leste','Florianópolis / SC','S','costa',2,'Meio dia pela mata','Não','Ano todo','Praia selvagem com lagoa, sem estrada, só a pé.'],
+['iguacu','Trilha das Cataratas','Foz do Iguaçu / PR','S','cachoeira',1,'Curta, calçada','Não','Ano todo','Patrimônio Mundial da UNESCO, com passarela dentro da névoa das quedas.']
+];
+const BASE=RAW.map(r=>({id:r[0],nome:r[1],local:r[2],rg:r[3],tp:r[4],lv:r[5],dist:r[6],guia:r[7],ep:r[8],d:r[9]}));
+
+const STEPS=[
+[1,'Feito',[ 'frade','ubajara','castelo' ],'Leve a moderada, na Ibiapaba.','Você já tem base para ir além.'],
+[2,'Perto de casa',['baturite','araripe','setecid','capivara'],'Leve a moderada, em fim de semana.','Treine mais horas de caminhada e calor.'],
+[3,'Primeira viagem grande',['fumaca','paiinacio','buracao'],'Moderada a difícil, Chapada Diamantina.','Teste um dia inteiro de trilha seguido de outro.'],
+[4,'Primeira travessia',['pati','lencois','setequedas'],'Pesada, com guia, 3 a 5 dias.','Aprenda a montar mochila e dormir fora.'],
+[5,'Cumes de altitude',['bandeira','agulhas','serrafina'],'Difícil a extrema, frio e desnível.','Cresça aos poucos: Bandeira primeiro, Serra Fina por último.'],
+[5,'Expedição',['roraima','neblina'],'Extrema, com operadora.','O sonho grande, quando tudo acima estiver tranquilo.']
+];
+
+const stEl=document.getElementById('st');
+let S={s:{},n:{},c:[],t:0};
+try{Object.assign(S,JSON.parse(stEl.textContent))}catch(e){}
+try{const L=JSON.parse(localStorage.getItem(K)||'null');if(L&&L.t>S.t)S=Object.assign({s:{},n:{},c:[],t:0},L)}catch(e){}
+
+const all=()=>BASE.concat((S.c||[]).map(c=>Object.assign({mine:true},c)));
+const byId=id=>all().find(t=>t.id===id);
+const F={rg:'',q:'',tp:'',lv:'',st:''};
+const $=id=>document.getElementById(id);
+
+$('lvls').innerHTML=[1,2,3,4,5].map(i=>'<div class="lvl">'+bars(i)+'<h3>'+i+' · '+LV[i]+'</h3><p>'+LVD[i]+'</p></div>').join('');
+const rgOpts=Object.entries(RG);
+$('rg').innerHTML=[['','Todas']].concat(rgOpts).map(([k,v])=>'<button class="chip" type="button" data-rg="'+k+'" aria-pressed="'+(k===''?'true':'false')+'">'+v+'</button>').join('');
+$('ftp').innerHTML='<option value="">Todos os tipos</option>'+Object.entries(TP).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('flv').innerHTML='<option value="">Todos os níveis</option>'+[1,2,3,4,5].map(i=>'<option value="'+i+'">'+i+' · '+LV[i]+'</option>').join('');
+$('ar').innerHTML=rgOpts.map(([k,v])=>'<option value="'+k+'"'+(k==='NE'?' selected':'')+'>'+v+'</option>').join('');
+$('at').innerHTML=Object.entries(TP).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+$('av').innerHTML=[1,2,3,4,5].map(i=>'<option value="'+i+'"'+(i===2?' selected':'')+'>'+i+' · '+LV[i]+'</option>').join('');
+
+const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+function stars(t){
+  const n=S.n[t.id]||0;
+  return '<div class="stars" role="group" aria-label="Sua nota">'+[1,2,3,4,5].map(i=>'<button type="button" data-star="'+i+'" data-id="'+esc(t.id)+'" class="'+(i<=n?'on':'')+'" aria-label="'+i+' estrela'+(i>1?'s':'')+'">★</button>').join('')+'<span>'+(n?n+' de 5':'dê sua nota')+'</span></div>';
+}
+function card(t){
+  const st=S.s[t.id]||'';
+  const meta=[['Distância',t.dist],['Guia',t.guia],['Época',t.ep]].filter(m=>m[1]).map(m=>'<dt>'+m[0]+'</dt><dd>'+esc(m[1])+'</dd>').join('');
+  return '<article class="card '+st+'">'
+   +'<div class="top"><span class="tag">'+esc(TP[t.tp]||t.tp)+'</span><span>'+bars(t.lv)+' '+esc(LV[t.lv]||'')+'</span></div>'
+   +'<h3>'+esc(t.nome)+'</h3><p class="loc">'+esc(t.local)+' · '+esc(RG[t.rg]||'')+'</p>'
+   +(t.mine?'<span class="yours">Adicionada por você</span>':'')
+   +(t.d?'<p class="d">'+esc(t.d)+'</p>':'')
+   +(meta?'<dl class="meta">'+meta+'</dl>':'')
+   +(st==='feita'?stars(t):'')
+   +'<div class="act"><button type="button" data-a="quero" data-id="'+esc(t.id)+'" aria-pressed="'+(st==='quero')+'">Quero fazer</button><button type="button" data-a="feita" data-id="'+esc(t.id)+'" aria-pressed="'+(st==='feita')+'">Já fiz</button>'
+   +(t.mine?'<button type="button" class="del" data-a="del" data-id="'+esc(t.id)+'" aria-label="Remover '+esc(t.nome)+'">Remover</button>':'')+'</div>'
+   +'</article>';
+}
+function render(){
+  const A=all();
+  const q=norm(F.q);
+  const L=A.filter(t=>(!F.rg||t.rg===F.rg)&&(!F.tp||t.tp===F.tp)&&(!F.lv||t.lv==F.lv)
+    &&(!F.st||(F.st==='none'?!S.s[t.id]:S.s[t.id]===F.st))
+    &&(!q||norm(t.nome+' '+t.local+' '+t.d).includes(q)));
+  $('list').innerHTML=L.length?L.map(card).join(''):'<p class="empty">Nenhuma trilha com esses filtros.</p>';
+  $('cnt').textContent=L.length+(L.length===1?' trilha':' trilhas')+(L.length<A.length?' de '+A.length:'');
+  const fe=A.filter(t=>S.s[t.id]==='feita'), qu=A.filter(t=>S.s[t.id]==='quero');
+  $('stats').innerHTML='<div><b>'+fe.length+'</b><span>feitas</span></div><div><b class="o">'+qu.length+'</b><span>na lista de desejos</span></div><div><b>'+A.length+'</b><span>no catálogo</span></div>';
+  const R=fe.slice().sort((a,b)=>(S.n[b.id]||0)-(S.n[a.id]||0)||a.nome.localeCompare(b.nome,'pt'));
+  $('rank').innerHTML=R.length?R.map((t,i)=>{const n=S.n[t.id]||0;return '<div class="rk"><b class="n">'+(i+1)+'</b><div><b>'+esc(t.nome)+'</b><small>'+esc(t.local)+'</small></div><span class="sc">'+(n?'★'.repeat(n)+' '+n+'/5':'sem nota')+'</span></div>'}).join('')
+    :'<p class="empty">Marque trilhas como “Já fiz” no catálogo para montar o ranking.</p>';
+  if(R.some(t=>!S.n[t.id]))$('rank').insertAdjacentHTML('beforeend','<p class="foot">Dê estrelas nas trilhas feitas, lá no catálogo, para ordenar o ranking.</p>');
+  $('steps').innerHTML=STEPS.map(s=>{const ts=s[2].map(byId).filter(Boolean);const done=ts.length&&ts.every(t=>S.s[t.id]==='feita');return '<div class="step'+(done?' done':'')+'"><div class="bar" style="width:'+(30+s[0]*14)+'%">'+bars(s[0])+'&nbsp; '+esc(s[1])+'</div><p>'+ts.map(t=>esc(t.nome)+(S.s[t.id]==='feita'?' ✓':'')).join(' · ')+'<small>'+esc(s[3])+' '+esc(s[4])+'</small></p></div>'}).join('');
+}
+
+let art=null,timer=0;
+const sv=$('sv');
+function doc(){
+  const j=JSON.stringify(S).replace(/</g,'\\u003c');
+  return '<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n'+HEAD+'\n</head>\n<body>\n'
+   +BODY.map(b=>b.id==='st'?'<script id="st" type="application/json" data-k>'+j+'</'+'script>':b.h).join('\n\n')
+   +'\n</body>\n</html>\n';
+}
+async function pub(){
+  if(!art)return;
+  try{await art.publish(doc());}
+  catch(e){const c=String(e&&(e.code||e.message)||'');sv.textContent=/conflict/i.test(c)?'':'Salvo só neste navegador: esta visualização não pode alterar a página.';}
+}
+function save(){
+  S.t=Date.now();
+  try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}
+  sv.textContent=art?'Salvando…':'Salvo neste navegador.';
+  clearTimeout(timer);timer=setTimeout(pub,1200);
+}
+try{const p=window.claude&&window.claude.use&&window.claude.use('artifact');if(p&&p.then)p.then(a=>{art=a||null}).catch(()=>{})}catch(e){}
+
+$('list').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.id;
+  if(b.dataset.star){S.n[id]=+b.dataset.star;save();render();return}
+  const a=b.dataset.a;
+  if(a==='del'){S.c=S.c.filter(c=>c.id!==id);delete S.s[id];delete S.n[id];save();render();return}
+  if(a==='quero'||a==='feita'){S.s[id]=S.s[id]===a?undefined:a;if(!S.s[id])delete S.s[id];save();render();
+    const nb=document.querySelector('#list button[data-a="'+a+'"][data-id="'+CSS.escape(id)+'"]');if(nb)nb.focus();}
+});
+$('rg').addEventListener('click',e=>{const b=e.target.closest('[data-rg]');if(!b)return;F.rg=b.dataset.rg;for(const c of $('rg').children)c.setAttribute('aria-pressed',String(c===b));render()});
+$('q').addEventListener('input',e=>{F.q=e.target.value;render()});
+$('ftp').addEventListener('change',e=>{F.tp=e.target.value;render()});
+$('flv').addEventListener('change',e=>{F.lv=e.target.value;render()});
+$('fst').addEventListener('change',e=>{F.st=e.target.value;render()});
+$('addf').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nome=$('an').value.trim();if(!nome)return;
+  const id='c'+Date.now();
+  S.c=(S.c||[]).concat([{id,nome,local:$('al').value.trim(),rg:$('ar').value,tp:$('at').value,lv:+$('av').value,dist:'',guia:'',ep:'',d:$('ad').value.trim()}]);
+  S.s[id]=$('as').value;
+  $('an').value='';$('al').value='';$('ad').value='';
+  save();
+  F.rg='';F.q='';F.tp='';F.lv='';F.st='';$('q').value='';$('ftp').value='';$('flv').value='';$('fst').value='';
+  for(const c of $('rg').children)c.setAttribute('aria-pressed',String(c.dataset.rg===''));
+  render();
+});
+render();
+}
+</script>
+</body>
+</html>
